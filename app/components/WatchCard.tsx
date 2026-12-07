@@ -3,8 +3,8 @@ import { useState } from "react";
 type WatchCardProps = {
     name: string;
     price: number;
-    rating: number;
-    image: string;
+    rating?: number;
+    image: string | null;
     category: string;
     onAddToCart: () => void;
 };
@@ -23,7 +23,7 @@ export default function WatchCard({
         <>
             <article className="product-card">
                 <div className="product-image">
-                    <img src={image} alt={name} loading="lazy" />
+                    {image && <img src={image} alt={name} loading="lazy" />}
                 </div>
 
                 <div className="product-info">
@@ -31,7 +31,7 @@ export default function WatchCard({
 
                     <h3>{name}</h3>
 
-                    <p className="rating">★ {rating} / 5</p>
+                    {rating != null && <p className="rating">★ {rating} / 5</p>}
 
                     <p className="price">${price}</p>
 
@@ -71,13 +71,15 @@ export default function WatchCard({
                             ✕
                         </button>
 
-                        <img src={image} alt={name} />
+                        {image && <img src={image} alt={name} />}
 
                         <p className="product-category">{category}</p>
 
                         <h2 id="details-title">{name}</h2>
 
-                        <p className="rating">★ {rating} / 5</p>
+                        {rating != null && (
+                            <p className="rating">★ {rating} / 5</p>
+                        )}
 
                         <p className="price">${price}</p>
 

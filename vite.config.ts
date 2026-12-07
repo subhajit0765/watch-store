@@ -1,9 +1,26 @@
 import { reactRouter } from "@react-router/dev/vite";
+import { oxygen } from "@shopify/mini-oxygen/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [tailwindcss(), reactRouter()],
+  plugins: [tailwindcss(), ...oxygen(), reactRouter()],
+  build: {
+    assetsInlineLimit: 0,
+  },
+  ssr: {
+    optimizeDeps: {
+      include: [
+        "react",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+        "react-dom",
+        "react-dom/server",
+        "react-router > cookie",
+        "react-router",
+      ],
+    },
+  },
   resolve: {
     tsconfigPaths: true,
   },

@@ -6,9 +6,44 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import { handleShopifyRedirects } from "@shopify/hydrogen";
 
 import type { Route } from "./+types/root";
+import { requestContext, storefrontContext } from "./lib/context";
+import { routeTemplates } from "./lib/route-templates";
 import "./watch-store.css";
+
+export {
+  cacheContext,
+  envContext,
+  requestContext,
+  storefrontContext,
+  waitUntilContext,
+} from "./lib/context";
+
+export const middleware: Route.MiddlewareFunction[] = [
+  async ({ context, request }, next) => {
+    const storefrontClient = context.get(storefrontContext);
+    const response = await next();
+
+    if (response.status === 404) {
+      const redirectResponse = await handleShopifyRedirects({
+        request,
+        storefrontClient,
+        routeTemplates,
+      });
+
+      if (redirectResponse) return redirectResponse;
+    }
+
+    context.get(requestContext).applyResponseHeaders(
+      response.headers,
+      response.status,
+    );
+    return response;
+  },
+];
+
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {

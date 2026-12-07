@@ -3,18 +3,73 @@ import Navbar from "../components/Navbar";
 import HeroBanner from "../components/HeroBanner";
 import WatchCard from "../components/WatchCard";
 import Footer from "../components/Footer";
-import { watches } from "../data/watches";
+import { gql, type StorefrontApi } from "@shopify/hydrogen";
+import type { Route } from "./+types/home";
+import { storefrontContext } from "../lib/context";
 import "../watch-store.css";
+
+const PRODUCTS_QUERY = gql(`
+  query FeaturedWatches {
+    products(first: 10) {
+      nodes {
+        id
+        title
+        productType
+        featuredImage {
+          url
+          altText
+        }
+        priceRange {
+          minVariantPrice {
+            amount
+          }
+        }
+      }
+    }
+  }
+`);
+
+type ProductsResult = StorefrontApi.ResultOf<typeof PRODUCTS_QUERY>;
 
 type CartItem = {
   id: number | string;
   name: string;
   price: number;
-  image: string;
+  image: string | null;
   quantity: number;
 };
 
-export default function Home() {
+export async function loader({ context }: Route.LoaderArgs) {
+  const storefront = context.get(storefrontContext);
+  const result = await storefront.graphql(PRODUCTS_QUERY);
+
+  if (result.errors) {
+    throw new Error(
+      `Storefront API product query failed: ${result.errors
+        .map((error) => error.message)
+        .join("; ")}`,
+    );
+  }
+
+  if (!result.data) {
+    throw new Error("Storefront API returned no product data.");
+  }
+
+  const products: ProductsResult["products"]["nodes"] =
+    result.data.products.nodes;
+
+  return {
+    watches: products.map((product) => ({
+      id: product.id,
+      name: product.title,
+      price: Number(product.priceRange.minVariantPrice.amount),
+      image: product.featuredImage?.url ?? null,
+      category: product.productType || "WATCH",
+    })),
+  };
+}
+
+export default function Home({ loaderData }: Route.ComponentProps) {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
@@ -28,7 +83,9 @@ export default function Home() {
     0
   );
 
-  const addToCart = (watch: (typeof watches)[number]) => {
+  const addToCart = (
+    watch: Route.ComponentProps["loaderData"]["watches"][number],
+  ) => {
     setCartItems((items) => {
       const existingItem = items.find((item) => item.id === watch.id);
 
@@ -98,17 +155,19 @@ export default function Home() {
           </div>
 
           <div className="product-grid">
-            {watches.map((watch) => (
+            {loaderData.watches.map((watch) => (
               <WatchCard
                 key={watch.id}
                 name={watch.name}
                 price={watch.price}
-                rating={watch.rating}
                 image={watch.image}
                 category={watch.category}
                 onAddToCart={() => addToCart(watch)}
               />
             ))}
+            {loaderData.watches.length === 0 && (
+              <p>No products are currently available.</p>
+            )}
           </div>
         </section>
       </main>
@@ -152,7 +211,7 @@ export default function Home() {
                 <div className="cart-drawer-items">
                   {cartItems.map((item) => (
                     <div className="cart-drawer-item" key={item.id}>
-                      <img src={item.image} alt={item.name} />
+                      {item.image && <img src={item.image} alt={item.name} />}
 
                       <div className="cart-item-details">
                         <h3>{item.name}</h3>

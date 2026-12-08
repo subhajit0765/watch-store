@@ -1,3 +1,4 @@
+
 import { Link } from "react-router";
 
 type NavbarProps = {
@@ -19,12 +20,21 @@ export default function Navbar({ cartCount, onCartClick }: NavbarProps) {
                 <a href="#contact">Contact</a>
             </nav>
 
-            <button
-                className="cart-button"
-                onClick={onCartClick}
-            >
-                🛒 Cart ({cartCount})
-            </button>
+            <div className="nav-actions">
+                <button
+                    className="cart-button"
+                    onClick={onCartClick}
+                >
+                    🛒 Cart ({cartCount})
+                </button>
+
+                <Link
+                    to="/account"
+                    className="cart-button"
+                >
+                    👤 Account
+                </Link>
+            </div>
         </header>
     );
 }

@@ -5,12 +5,15 @@
   "scripts": {
     "build": "react-router build && vite build --config vite.worker.config.ts",
     "dev": "react-router dev",
+    "dev:https": "react-router dev",
     "start": "vite preview",
     "preview": "npm run build && vite preview",
     "deploy": "shopify hydrogen deploy --assets-dir dist/client --worker-dir dist/server",
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
+    "@remix-run/cookie": "^1.0.4",
+    "@remix-run/session": "^1.0.1",
     "@shopify/hydrogen": "^2026.10.4",
     "isbot": "^5.1.36",
     "react": "^19.3.1",

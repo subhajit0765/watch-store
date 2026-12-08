@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 type WatchCardProps = {
     name: string;
     price: number;
     rating?: number;
+    handle: string;
     image: string | null;
     category: string;
     onAddToCart: () => void;
@@ -13,11 +15,13 @@ export default function WatchCard({
     name,
     price,
     rating,
+    handle,
     image,
     category,
     onAddToCart,
 }: WatchCardProps) {
     const [showDetails, setShowDetails] = useState(false);
+    const navigate = useNavigate();
 
     return (
         <>
@@ -42,7 +46,7 @@ export default function WatchCard({
 
                         <button
                             className="details-button"
-                            onClick={() => setShowDetails(true)}
+                            onClick={() => navigate(`/products/${handle}`)}
                         >
                             Details
                         </button>

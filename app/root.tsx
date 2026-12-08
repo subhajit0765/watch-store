@@ -9,7 +9,7 @@ import {
 import { handleShopifyRedirects } from "@shopify/hydrogen";
 
 import type { Route } from "./+types/root";
-import { requestContext, storefrontContext } from "./lib/context";
+import { customerSessionManagerContext, requestContext, storefrontContext } from "./lib/context";
 import { routeTemplates } from "./lib/route-templates";
 import "./watch-store.css";
 
@@ -19,12 +19,27 @@ export {
   requestContext,
   storefrontContext,
   waitUntilContext,
+  customerSessionManagerContext
 } from "./lib/context";
 
 export const middleware: Route.MiddlewareFunction[] = [
   async ({ context, request }, next) => {
     const storefrontClient = context.get(storefrontContext);
-    const response = await next();
+    
+    let response = await next();
+
+    // Make the response headers mutable.
+    response = new Response(response.body, response);
+
+    const sessionManager = context.get(customerSessionManagerContext);
+
+    const sessionHeaders = new Headers(
+      (await sessionManager.commit?.()) ?? undefined,
+    );
+
+    for (const [name, value] of sessionHeaders) {
+      response.headers.append(name, value);
+    }
 
     if (response.status === 404) {
       const redirectResponse = await handleShopifyRedirects({

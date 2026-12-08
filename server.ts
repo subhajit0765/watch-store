@@ -8,6 +8,8 @@ import {
 import * as serverBuild from "virtual:react-router/server-build";
 import { routeTemplates } from "~/lib/route-templates";
 import { createRequestStorefrontClient } from "~/lib/storefront";
+import { createRequestCustomerSessionManager } from "~/lib/customer-session.server";
+import { getCustomerAccountSetup } from "~/lib/customer-account.server";
 
 const handleRequest = createRequestHandler(serverBuild, import.meta.env.MODE);
 
@@ -26,6 +28,18 @@ export default {
       waitUntil,
     );
     const shopifyRequestContext = storefrontClient.requestContext;
+    const sessionSecret = env.SESSION_SECRET?.trim();
+
+    if (!sessionSecret) {
+      throw new Error("Missing required environment variable SESSION_SECRET.");
+    }
+
+    const sessionManager = await createRequestCustomerSessionManager(
+      request,
+      sessionSecret,
+    );
+
+    const { customerAccountHandlers } = getCustomerAccountSetup(env);
     const context = new RouterContextProvider();
     const rootModule = serverBuild.routes.root?.module as
       | typeof import("./app/root")
@@ -40,12 +54,14 @@ export default {
     context.set(rootModule.waitUntilContext, waitUntil);
     context.set(rootModule.requestContext, shopifyRequestContext);
     context.set(rootModule.storefrontContext, storefrontClient);
-
+    context.set(rootModule.customerSessionManagerContext, sessionManager);
     const shopifyRoute = handleShopifyRoutes({
       request,
       requestContext: shopifyRequestContext,
       storefrontClient,
       routeTemplates,
+      sessionManager,
+      handlers: [customerAccountHandlers],
     });
 
     if (shopifyRoute) return shopifyRoute;

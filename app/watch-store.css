@@ -718,3 +718,340 @@ body {
     max-width: 90px !important;
   }
 }
+
+/* =================================
+   NAVBAR CART + ACCOUNT ACTIONS
+================================= */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-actions .cart-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.nav-actions .cart-button:hover {
+  background: var(--gold);
+  color: var(--black);
+  box-shadow: 0 0 12px rgba(214, 173, 96, 0.15);
+}
+
+/* Mobile Navbar */
+
+@media (max-width: 700px) {
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-actions .cart-button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .navbar {
+    gap: 10px;
+  }
+
+  .logo {
+    white-space: nowrap;
+  }
+}
+
+/* =================================
+   WATCHÉ CUSTOMER ACCOUNT PAGE
+================================= */
+
+.account-page {
+  min-height: calc(100vh - 76px);
+  padding: 70px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at top, rgba(214, 173, 96, 0.08), transparent 45%),
+    var(--black);
+}
+
+.account-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 45px;
+  text-align: center;
+  background: linear-gradient(145deg, #151515, #090909);
+  border: 1px solid rgba(214, 173, 96, 0.3);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.account-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: #111111;
+  font-size: 32px;
+}
+
+.account-eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.account-card h1 {
+  font-family: Georgia, serif;
+  font-size: 36px;
+  color: var(--gold-light);
+  margin-bottom: 18px;
+}
+
+.account-description {
+  color: #aaaaaa;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.account-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.account-actions form {
+  width: 100%;
+}
+
+.account-primary-button,
+.account-secondary-button {
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.account-primary-button {
+  background: linear-gradient(135deg, #f2d18a, #b88935);
+  border: 1px solid var(--gold);
+  color: #090909;
+}
+
+.account-primary-button:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(214, 173, 96, 0.2);
+}
+
+.account-secondary-button {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.account-secondary-button:hover {
+  background: rgba(214, 173, 96, 0.1);
+  transform: translateY(-2px);
+}
+
+.account-note {
+  color: #777777;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Customer Profile */
+
+.account-profile-card {
+  max-width: 600px;
+}
+
+.account-welcome {
+  color: #dddddd;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.account-profile-details {
+  text-align: left;
+  margin-bottom: 30px;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.account-detail {
+  padding: 18px 20px;
+  border-bottom: 1px solid #292929;
+  background: #111111;
+}
+
+.account-detail:last-child {
+  border-bottom: none;
+}
+
+.account-detail span {
+  display: block;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.account-detail p {
+  color: var(--white);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.account-profile-card .account-actions {
+  flex-direction: row;
+  margin-bottom: 0;
+}
+
+.account-profile-card .account-actions>* {
+  flex: 1;
+}
+
+/* Responsive Account Page */
+
+@media (max-width: 600px) {
+  .account-page {
+    padding: 40px 16px;
+  }
+
+  .account-card {
+    padding: 30px 22px;
+  }
+
+  .account-card h1 {
+    font-size: 30px;
+  }
+
+  .account-profile-card .account-actions {
+    flex-direction: column;
+  }
+}
+
+/* ========================================
+   WATCHÉ ACCOUNT PROFILE FORM
+======================================== */
+
+.account-profile-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.account-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.account-form-field input,
+.account-form-field select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  background: #111111;
+  border: 1px solid #333333;
+  border-radius: 5px;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.account-form-field input::placeholder {
+  color: #777777;
+  font-size: 13px;
+}
+
+.account-form-field input:focus,
+.account-form-field select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(214, 173, 96, 0.12);
+}
+
+.account-form-field input[readonly] {
+  background: #1a1a1a;
+  color: #999999;
+  cursor: not-allowed;
+}
+
+.account-form-field select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+.account-profile-form>button {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.account-profile-card>h2 {
+  margin-top: 30px;
+  color: var(--gold-light);
+  font-size: 22px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.account-profile-form .account-primary-button {
+  padding: 14px 20px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* Account profile responsive layout */
+@media (max-width: 600px) {
+  .account-profile-form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .account-profile-form>button {
+    grid-column: auto;
+  }
+
+  .account-profile-card>h2 {
+    font-size: 20px;
+  }
+}

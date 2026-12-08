@@ -14,6 +14,7 @@ const PRODUCTS_QUERY = gql(`
       nodes {
         id
         title
+        handle
         productType
         featuredImage {
           url
@@ -62,6 +63,7 @@ export async function loader({ context }: Route.LoaderArgs) {
     watches: products.map((product) => ({
       id: product.id,
       name: product.title,
+      handle: product.handle,    
       price: Number(product.priceRange.minVariantPrice.amount),
       image: product.featuredImage?.url ?? null,
       category: product.productType || "WATCH",
@@ -159,6 +161,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               <WatchCard
                 key={watch.id}
                 name={watch.name}
+                handle={watch.handle}
                 price={watch.price}
                 image={watch.image}
                 category={watch.category}

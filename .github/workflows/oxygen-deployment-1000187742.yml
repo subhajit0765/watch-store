@@ -1,4 +1,4 @@
-name: Storefront 1000187562
+name: Storefront 1000187742
 on: [push]
 
 permissions:
@@ -16,8 +16,7 @@ jobs:
       - name: Setup node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: "lts/*"
-          check-latest: true
+          node-version: "24"
 
       - name: Cache node modules
         id: cache-npm
@@ -36,6 +35,6 @@ jobs:
         run: npm ci
 
       - name: Build and Publish to Oxygen
-        run: npm run deploy
+        run: npx shopify hydrogen deploy --build-command "npm run build" --assets-dir dist/client --worker-dir dist/server
         env:
-          SHOPIFY_HYDROGEN_DEPLOYMENT_TOKEN: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000187562 }}
+          SHOPIFY_HYDROGEN_DEPLOYMENT_TOKEN: ${{ secrets.OXYGEN_DEPLOYMENT_TOKEN_1000187742 }}
